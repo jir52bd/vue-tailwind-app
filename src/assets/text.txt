@@ -1,0 +1,61 @@
+Function AmountInWords(ByVal Amount As Double) As String
+    Dim TakaPart As Long
+    Dim PaisaPart As Integer
+    Dim Words As String
+
+    TakaPart = Fix(Amount)
+    PaisaPart = Round((Amount - TakaPart) * 100, 0)
+
+    Words = ConvertBD(TakaPart) & " taka"
+
+    If PaisaPart > 0 Then
+        Words = Words & " & " & ConvertBD(PaisaPart) & " paisa"
+    End If
+
+    AmountInWords = Application.WorksheetFunction.Proper(Words & " only")
+End Function
+
+
+Function ConvertBD(ByVal Num As Long) As String
+    Dim Units As Variant
+    Units = Array("", "one", "two", "three", "four", "five", "six", "seven", _
+                  "eight", "nine", "ten", "eleven", "twelve", "thirteen", _
+                  "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
+
+    Dim Tens As Variant
+    Tens = Array("", "", "twenty", "thirty", "forty", "fifty", "sixty", _
+                 "seventy", "eighty", "ninety")
+
+    Dim Result As String
+
+    If Num >= 10000000 Then
+        Result = ConvertBD(Num \ 10000000) & " crore "
+        Num = Num Mod 10000000
+    End If
+
+    If Num >= 100000 Then
+        Result = Result & ConvertBD(Num \ 100000) & " lakh "
+        Num = Num Mod 100000
+    End If
+
+    If Num >= 1000 Then
+        Result = Result & ConvertBD(Num \ 1000) & " thousand "
+        Num = Num Mod 1000
+    End If
+
+    If Num >= 100 Then
+        Result = Result & Units(Num \ 100) & " hundred "
+        Num = Num Mod 100
+    End If
+
+    If Num >= 20 Then
+        Result = Result & Tens(Num \ 10)
+        If Num Mod 10 > 0 Then
+            Result = Result & "-" & Units(Num Mod 10)
+        End If
+    ElseIf Num > 0 Then
+        Result = Result & Units(Num)
+    End If
+
+    ConvertBD = Trim(Result)
+End Function

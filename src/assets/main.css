@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CR80 Size */
+.id-card {
+  width: 2.375in;
+  height: 3.725in;
+}
+
+/* PDF container height (Front + gap + Back) */
+#printArea {
+  width: 2.375in;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  page-break-inside: avoid;;
+}
+
+#printBack {
+  width: 2.375in;
+  margin-top: 0px !important;
+  padding-top: -10px !important;
+}
